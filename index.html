@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Withdrawal Calculator</title>
+    <style>
+        * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #f8fafc;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.container {
+  max-width: 28rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #06b6d4;
+  margin-bottom: 0.5rem;
+}
+
+.header p {
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.card {
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.card-header {
+  padding: 1.5rem 1.5rem 0;
+}
+
+.card-header h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #f8fafc;
+  margin-bottom: 0.5rem;
+}
+
+.description {
+  color: #94a3b8;
+  font-size: 0.875rem;
+}
+
+.card-content {
+  padding: 1.5rem;
+}
+
+.input-group {
+  margin-bottom: 1.5rem;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #f8fafc;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1.125rem;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  border-radius: 8px;
+  color: #f8fafc;
+  transition: all 0.2s;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #06b6d4;
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+}
+
+/* Added styling for minimum requirement text */
+.minimum-text {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-top: 0.25rem;
+  font-style: italic;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 0.75rem;
+  background: linear-gradient(135deg, #06b6d4, #0891b2);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #0891b2, #0e7490);
+  transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.commission-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background: rgba(239, 68, 68, 0.1);
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.commission-fee {
+  font-weight: 600;
+  color: #ef4444;
+}
+
+.results-section h3 {
+  font-weight: 600;
+  color: #f8fafc;
+  margin-bottom: 1rem;
+}
+
+.currency-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+
+.currency-row.primary {
+  background: rgba(6, 182, 212, 0.1);
+  border-color: rgba(6, 182, 212, 0.3);
+}
+
+.amount {
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.amount-primary {
+  font-weight: 700;
+  color: #06b6d4;
+  font-size: 1.125rem;
+}
+
+.exchange-info {
+  text-align: center;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(71, 85, 105, 0.3);
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-top: 1rem;
+}
+
+.footer {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.875rem;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0.5rem;
+  }
+
+  .header h1 {
+    font-size: 1.75rem;
+  }
+
+  .card-content {
+    padding: 1rem;
+  }
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>UNU Withdrawal Calculator</h1>
+            <p>Calculate your withdrawal fees for Payeer and see the final balance</p>
+        </div>
+
+        <!-- Input Card -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Enter Withdrawal Amount</h2>
+                <p class="description">Commission: 20% + 10 RUB</p>
+            </div>
+            <div class="card-content">
+                <div class="input-group">
+                    <label for="amount">Amount (RUB)</label>
+                    <input type="number" id="amount" placeholder="00.00" step="0.01" min="20">
+                    <!-- Added minimum requirement text -->
+                    <p class="minimum-text">Minimum: 20 rubles</p>
+                </div>
+                <button id="calculateBtn" class="btn-primary">Calculate Fees</button>
+            </div>
+        </div>
+
+        <!-- Results Card -->
+        <div id="resultsCard" class="card hidden">
+            <div class="card-header">
+                <h2>Calculation Results</h2>
+            </div>
+            <div class="card-content">
+                <!-- Commission -->
+                <div class="commission-row">
+                    <span>Commission Fee:</span>
+                    <span id="commissionAmount" class="commission-fee">-0.00 RUB</span>
+                </div>
+
+                <!-- Final Balances -->
+                <div class="results-section">
+                    <h3>Final Balance:</h3>
+                    
+                    <div class="currency-row primary">
+                        <span>Russian Ruble (RUB):</span>
+                        <span id="finalRub" class="amount-primary">0.00 ₽</span>
+                    </div>
+
+                    <div class="currency-row">
+                        <span>US Dollar (USD):</span>
+                        <span id="finalUsd" class="amount">$0.00</span>
+                    </div>
+
+                    <div class="currency-row">
+                        <span>Saudi Riyal (SAR):</span>
+                        <span id="finalSar" class="amount">0.00 ﷼</span>
+                    </div>
+                </div>
+
+                <!-- Exchange Rate Info -->
+                <div id="exchangeInfo" class="exchange-info">
+                    Loading exchange rates...
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Commission: 20% of withdrawal amount + 10 RUB fixed fee</p>
+        </div>
+    </div>
+
+    <script>
+        class WithdrawalCalculator {
+  constructor() {
+    this.exchangeRates = {
+      USD: 95, // fallback rates
+      SAR: 25.3,
+    }
+    this.init()
+    this.fetchExchangeRates()
+  }
+
+  init() {
+    this.amountInput = document.getElementById("amount")
+    this.calculateBtn = document.getElementById("calculateBtn")
+    this.resultsCard = document.getElementById("resultsCard")
+
+    // Event listeners
+    this.amountInput.addEventListener("input", () => this.handleInputChange())
+    this.calculateBtn.addEventListener("click", () => this.calculateWithdrawal())
+    this.amountInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        this.calculateWithdrawal()
+      }
+    })
+  }
+
+  async fetchExchangeRates() {
+    try {
+      console.log("[v0] Fetching exchange rates from API...")
+      const response = await fetch("https://api.exchangerate-api.com/v4/latest/RUB")
+      const data = await response.json()
+
+      if (data.rates) {
+        // Convert from RUB to other currencies
+        this.exchangeRates.USD = 1 / data.rates.USD
+        this.exchangeRates.SAR = 1 / data.rates.SAR
+
+        console.log("[v0] Exchange rates updated:", this.exchangeRates)
+        this.updateExchangeInfo()
+      }
+    } catch (error) {
+      console.log("[v0] Failed to fetch exchange rates, using fallback:", error)
+      this.updateExchangeInfo()
+    }
+  }
+
+  updateExchangeInfo() {
+    const exchangeInfo = document.getElementById("exchangeInfo")
+    exchangeInfo.textContent = `Exchange rates: 1 USD = ${this.exchangeRates.USD.toFixed(2)} RUB | 1 SAR = ${this.exchangeRates.SAR.toFixed(2)} RUB`
+  }
+
+  handleInputChange() {
+    const amount = this.amountInput.value
+    const isValid = amount && Number.parseFloat(amount) >= 20
+
+    this.calculateBtn.disabled = !isValid
+
+    if (!amount) {
+      this.resultsCard.classList.add("hidden")
+    }
+  }
+
+  calculateWithdrawal() {
+    const withdrawalAmount = Number.parseFloat(this.amountInput.value)
+
+    if (isNaN(withdrawalAmount) || withdrawalAmount < 20) {
+      alert("Minimum withdrawal amount is 20 rubles")
+      return
+    }
+
+    console.log("[v0] Calculating withdrawal for amount:", withdrawalAmount)
+
+    // Calculate commission: 20% + 10 RUB
+    const commission = withdrawalAmount * 0.2 + 10
+    const finalRub = withdrawalAmount - commission
+    const finalUsd = finalRub / this.exchangeRates.USD
+    const finalSar = finalRub / this.exchangeRates.SAR
+
+    console.log("[v0] Calculation results:", { commission, finalRub, finalUsd, finalSar })
+
+    // Update UI
+    document.getElementById("commissionAmount").textContent = `-${commission.toFixed(2)} RUB`
+    document.getElementById("finalRub").textContent = `${finalRub.toFixed(2)} ₽`
+    document.getElementById("finalUsd").textContent = `$${finalUsd.toFixed(2)}`
+    document.getElementById("finalSar").textContent = `${finalSar.toFixed(2)} ﷼`
+
+    // Show results
+    this.resultsCard.classList.remove("hidden")
+  }
+}
+
+// Initialize the calculator when the page loads
+document.addEventListener("DOMContentLoaded", () => {
+  new WithdrawalCalculator()
+})
+
+    </script>
+</body>
+</html>
